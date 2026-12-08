@@ -27,18 +27,6 @@ const team = [
       "Nationally certified mediator",
       "1,500+ real estate transactions completed"
     ]
-  },
-  {
-    name: "Shirley Owens",
-    title: "Director of Legal Operations",
-    photo: "/team/shirley.jpg",
-    bio: "Shirley Owens brings nearly two decades of specialized experience in real estate and association law to Waystar Services. Her background includes managing legal operations at a leading Maryland firm focused on condominium and homeowners association representation, where she previously ran an office of 15 paralegals.\n\nShirley has managed more than 1,500 client files. Her expertise spans covenant enforcement, document drafting and interpretation, contract review, corporate governance, title research, court e-filing, and the recovery of delinquent assessment accounts.",
-    credentials: [
-      "Nearly 20 years of legal operations experience",
-      "Previously led office of 15 paralegals",
-      "1,500+ client files managed",
-      "Title research and court e-filing expertise"
-    ]
   }
 ];
 
