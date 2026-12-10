@@ -40,12 +40,24 @@ The ticket header is the source. `BOARD.md` repeats it for scanning; change the 
 - Copy on this site is a public, legal-adjacent statement about the firm and named people. Do not invent or
   reword claims (figures, credentials, bios, client types). Change copy only when a ticket gives the words.
 - No secrets, no `.env*` files, no analytics or tracking scripts without a ticket.
-- Every change passes `npm run typecheck` and `npm run build` before a PR.
-- Never deploy. Vercel deploys from `main`; Chris merges. Never merge your own PR.
+- Never deploy. Vercel deploys from `main`.
 - Keep images small (see README: hero ~100 KB, team photos 480px).
+
+## Hard rules
+
+- **Never push to `main`. Every change goes on a branch and through a PR**, even a one-line copy fix. Chris
+  reviews and merges; an agent never merges its own PR.
+- **A PR is ready only when CI is green**: `checks` (typecheck, lint, tests with coverage, build) and `factory`
+  (ticket format, no edits to existing tests, no ticket marked accepted). Run them locally first:
+  `npm run typecheck && npm run lint && npm run test:coverage && npm run build && npm run check:tickets`.
 
 ## Tests
 
-There are none. Verification is typecheck, build, and looking at the page (`npm run preview`). The no-cheat
-hook used in the lien app is not installed here because there are no tests for it to guard. Add it with the
-first test.
+Vitest + Testing Library, colocated as `src/**/*.test.tsx`. `npm test` runs them; `npm run test:coverage` fails
+under the floor in `vitest.config.ts`.
+
+- **Coverage only goes up.** Raise the floor when coverage rises; never lower it to get green. New behaviour comes
+  with a test. Growing the suite is ticket `test-coverage`.
+- Test behaviour a visitor or crawler sees (links, routes, titles, menus), not markup. Rendering copy is not a test.
+- `.claude/hooks/no-cheat.sh` blocks agent edits to existing tests; CI blocks them too unless Chris adds the label
+  `tests-approved`. A new test file is fine. If a test looks wrong, say why in the PR.

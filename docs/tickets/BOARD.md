@@ -3,7 +3,7 @@
 **The product is [`docs/spec.md`](../spec.md)** (draft). This board lists one ticket per page or feature. Each
 ticket ends in `## Questions`; a question lives with the feature it blocks.
 
-7 tickets. **7 built, 0 accepted.** 13 open questions.
+9 tickets. **8 built, 0 accepted.** 15 open questions.
 
 ## The two stages
 
@@ -24,6 +24,8 @@ table repeats it. Change the ticket header first, then this table.
 | [`not-found`](./not-found.md) | 404 page | yes | **no** | 1 |
 | [`seo-meta`](./seo-meta.md) | Titles, descriptions, link previews | yes | **no** | 3 |
 | [`deploy`](./deploy.md) | Hosting and deploy | yes | **no** | 2 |
+| [`ci`](./ci.md) | CI checks on every PR | yes | **no** | 1 |
+| [`test-coverage`](./test-coverage.md) | Grow test coverage | no | **no** | 1 |
 
 ## Worth answering first
 
