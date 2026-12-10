@@ -13,6 +13,9 @@ no forms, no API calls. Vite 7 + React 19 + Tailwind 4 + wouter, deployed on Ver
 - **For migrated features, agree on golden test data before building.**
 - **When you make a judgment call, state it and the one-line alternative.**
 - **Before saying you're done, stop any background shells you started.**
+- **Echo the prompt.** Start every final message with `the first 100 characters of the last prompt received are "…"`,
+  then reread the prompt against your answer before sending. `.claude/hooks/prompt-echo.py` injects the exact line
+  and sends a message back once if it is missing.
 - **Agents never mark a ticket accepted.** See below.
 
 ## Source of truth
