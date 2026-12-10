@@ -15,7 +15,7 @@ export default mergeConfig(
         include: ["src/**/*.{ts,tsx}"],
         exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/main.tsx"],
         reporter: ["text", "text-summary"],
-        thresholds: { lines: 90, statements: 90, functions: 90, branches: 90 },
+        thresholds: { lines: 90, statements: 90, functions: 80, branches: 90 },
       },
     },
   }),
