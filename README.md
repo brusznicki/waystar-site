@@ -41,3 +41,8 @@ Vite 7 + React 19 + Tailwind 4 + wouter. No backend, no API calls, no forms.
 Vercel, framework preset Vite, build `npm run build`, output `dist`.
 `vercel.json` adds the SPA rewrite so `/about` survives a hard refresh, plus
 basic security headers.
+
+## Docs
+
+Agent rules: `CLAUDE.md`. What the site does: `docs/spec.md` (draft). Tickets and open questions:
+`docs/tickets/BOARD.md`.
