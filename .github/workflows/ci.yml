@@ -1,0 +1,60 @@
+# CI for every PR into main (and every push to main). The "main" ruleset requires these jobs by name:
+#   checks, factory. Change a job name and the ruleset must change with it.
+# Copied from bruiser-holdings/serve-app (PR 2, 2026-12-10). No database job: this site has no backend.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Tests with coverage (fails under the floor in vitest.config.ts)
+        run: npm run test:coverage
+      - name: Build
+        run: npm run build
+
+  factory:
+    name: factory
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tickets have both stages, ## Questions, and a matching BOARD row
+        run: node scripts/ci/check-tickets.mjs
+      - name: No existing test file changed (label tests-approved overrides)
+        if: github.event_name == 'pull_request'
+        env:
+          TESTS_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'tests-approved') }}
+        run: scripts/ci/no-cheat-diff.sh origin/${{ github.base_ref }}
+      - name: No ticket newly accepted (label accepted-by-chris overrides)
+        if: github.event_name == 'pull_request'
+        env:
+          ACCEPTED_BY_CHRIS: ${{ contains(github.event.pull_request.labels.*.name, 'accepted-by-chris') }}
+        run: scripts/ci/accepted-guard.sh origin/${{ github.base_ref }}

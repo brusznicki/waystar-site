@@ -15,6 +15,11 @@ Vite 7 + React 19 + Tailwind 4 + wouter. No backend, no API calls, no forms.
     npm run build      # production build to dist/
     npm run preview    # serve the built output
     npm run typecheck
+    npm run lint
+    npm test           # Vitest; npm run test:coverage enforces the floor
+    npm run check:tickets
+
+CI (`.github/workflows/ci.yml`) runs all of these on every PR into main.
 
 ## Pages
 
