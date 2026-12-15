@@ -25,7 +25,7 @@ Management Support), Asset Management Support Services (8 services), Technology 
 Experience ($500M), Contact (address, Chris's email and phone).
 
 ### About `/about`
-Firm overview, Leadership (Chris Brusznicki, Marisa Mullins, with photos, bios and credentials), closing
+Firm overview, Leadership (Chris Brusznicki, Marisa Mullins, Joe Balaja, with photos, bios and credentials), closing
 contact line.
 
 ## Cross-cutting
