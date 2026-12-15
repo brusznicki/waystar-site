@@ -3,7 +3,7 @@
 **The product is [`docs/spec.md`](../spec.md)** (draft). This board lists one ticket per page or feature. Each
 ticket ends in `## Questions`; a question lives with the feature it blocks.
 
-9 tickets. **8 built, 0 accepted.** 15 open questions.
+9 tickets. **8 built, 0 accepted.** 16 open questions.
 
 ## The two stages
 
@@ -18,7 +18,7 @@ table repeats it. Change the ticket header first, then this table.
 | ticket | what | built | accepted | open questions |
 |---|---|---|---|---:|
 | [`home`](./home.md) | Home page | yes | **no** | 2 |
-| [`about`](./about.md) | About page | yes | **no** | 1 |
+| [`about`](./about.md) | About page | yes | **no** | 2 |
 | [`header-nav`](./header-nav.md) | Header and navigation | yes | **no** | 1 |
 | [`footer`](./footer.md) | Footer | yes | **no** | 2 |
 | [`not-found`](./not-found.md) | 404 page | yes | **no** | 1 |

@@ -27,6 +27,16 @@ const team = [
       "Nationally certified mediator",
       "1,500+ real estate transactions completed"
     ]
+  },
+  {
+    name: "Joe Balaja",
+    title: "Controller",
+    photo: "/team/joe.jpg",
+    bio: "Joe Balaja is Controller of Waystar Services. He brings more than eight years of corporate accounting experience as a Senior Accountant at Finzer Roller, Inc.\n\nJoe earned his bachelor's degree in accounting from Illinois State University.",
+    credentials: [
+      "Bachelor's degree, Accounting — Illinois State University",
+      "8+ years as a Senior Accountant at Finzer Roller, Inc."
+    ]
   }
 ];
 
