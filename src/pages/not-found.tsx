@@ -1,21 +1,34 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import { useDocumentMeta } from "@/lib/use-document-meta";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
+  useDocumentMeta("Page not found | Waystar Services", "This page does not exist.");
 
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header />
+
+      <main className="flex-1 flex flex-col items-center justify-center text-center px-6 py-20 md:py-[120px] bg-[var(--ws-bg-white)]" data-testid="section-not-found">
+        <h1 className="mb-8">
+          <span className="block font-[family-name:var(--ws-font-body)] font-medium uppercase tracking-[0.14em] text-[13px] text-[var(--ws-text-muted)] mb-4">
+            404
+          </span>{" "}
+          <span className="block font-[family-name:var(--ws-font-display)] font-normal text-[36px] md:text-[48px] tracking-[-0.02em] text-[var(--ws-text-primary)]">
+            Page not found
+          </span>
+        </h1>
+        <Link
+          href="/"
+          className="font-[family-name:var(--ws-font-body)] text-[17px] text-[var(--ws-text-primary)] border-b border-[var(--ws-accent)] hover:text-[var(--ws-accent)] transition-colors pb-[1px]"
+          data-testid="not-found-home-link"
+        >
+          Go to the home page
+        </Link>
+      </main>
+
+      <Footer />
     </div>
   );
 }

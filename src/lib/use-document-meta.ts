@@ -1,7 +1,12 @@
 import { useEffect } from "react";
 
+const SITE = "https://www.waystarservices.com";
+
 /**
- * Sets the document title and description for a route.
+ * Sets the document title, description and canonical URL for a route.
+ *
+ * Pass the route's path so search engines index it under its own URL. Omit it
+ * for pages that should not be indexed (the 404 page).
  *
  * React 19 hoists <title>/<meta> rendered in a component into <head>, but it
  * appends them alongside the static tags in index.html rather than replacing
@@ -9,7 +14,7 @@ import { useEffect } from "react";
  * the head stays clean, and leaves index.html as the no-JS fallback for
  * crawlers.
  */
-export function useDocumentMeta(title: string, description: string) {
+export function useDocumentMeta(title: string, description: string, path?: string) {
   useEffect(() => {
     document.title = title;
 
@@ -28,5 +33,20 @@ export function useDocumentMeta(title: string, description: string) {
     set('meta[property="og:description"]', "property", "og:description", description);
     set('meta[name="twitter:title"]', "name", "twitter:title", title);
     set('meta[name="twitter:description"]', "name", "twitter:description", description);
-  }, [title, description]);
+    set('meta[name="robots"]', "name", "robots", path ? "index, follow" : "noindex");
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (path) {
+      const url = SITE + path;
+      set('meta[property="og:url"]', "property", "og:url", url);
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+      }
+      canonical.href = url;
+    } else {
+      canonical?.remove();
+    }
+  }, [title, description, path]);
 }

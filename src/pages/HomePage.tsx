@@ -33,6 +33,7 @@ export default function HomePage() {
   useDocumentMeta(
     "Waystar Services | Specialty Finance Asset Servicing",
     "Waystar Services, LLC is a specialty finance asset servicer based in Annapolis, Maryland, providing institutional-grade servicing, backup servicing, custody, and asset management support to investment banks, institutional investors, and lenders.",
+    "/",
   );
 
   return (

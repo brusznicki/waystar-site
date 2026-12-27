@@ -6,8 +6,8 @@
 
 ## What this covers
 
-Shown for any unknown route.
+Shown for any unknown route: site header and footer, "404 / Page not found", and a link to the home page. Marked `noindex`, because Vercel serves unknown routes with status 200.
 
 ## Questions
 
-1. **It still shows the template's developer text**: "Did you forget to add the page to the router?", in a grey card with a red icon, no header or footer. Proposed: site header and footer, "Page not found", and a link home. OK to make that change?
+1. **Is the wording right?** "Page not found" and "Go to the home page" replaced the template's developer text on 2026-12-27.

@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { WSMonogram } from "./WSMonogram";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [, navigate] = useLocation();
 
   const handleAnchor = (id: string) => {
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
+    // The sections live on the home page; App scrolls to the hash on arrival.
+    else navigate(`/#${id}`);
   };
 
   return (

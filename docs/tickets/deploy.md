@@ -10,5 +10,5 @@ SPA rewrite so `/about` survives a refresh, plus security headers (nosniff, SAME
 
 ## Questions
 
-1. **Is www.waystarservices.com pointed at the Vercel project yet**, and which is primary, www or bare? Hypothesis, untested: the canonical tags assume www.
+1. **www.waystarservices.com is live on the Vercel project and is primary**; the bare domain redirects to it (308). Verified in Vercel's domain settings 2026-12-27. Keep www as primary?
 2. **HSTS includes `preload`.** That is hard to undo once submitted to the preload list. Keep it?
