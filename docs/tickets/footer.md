@@ -10,5 +10,5 @@ Footer on every page: firm name and address, Chris's email and phone, copyright,
 
 ## Questions
 
-1. **Should the copyright year be hard-coded "2026"** (as now) or computed, so it doesn't go stale in January?
+1. **The copyright year is now computed** (2026-12-27), so it rolls over in January. Alternative: a fixed year. Keep it?
 2. **Should a Waystar marketing site link to taxlienfees.com at all?** Confirm it's intended.

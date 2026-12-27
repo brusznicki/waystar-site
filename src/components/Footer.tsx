@@ -39,7 +39,7 @@ export function Footer() {
 
         <div className="border-t border-[#1F3A52] py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <p className="text-[12px] text-[var(--ws-text-muted)] font-[family-name:var(--ws-font-body)]" data-testid="footer-copyright">
-            © 2026 Waystar Services, LLC. All rights reserved.
+            © {new Date().getFullYear()} Waystar Services, LLC. All rights reserved.
           </p>
           <a
             href="https://taxlienfees.com"

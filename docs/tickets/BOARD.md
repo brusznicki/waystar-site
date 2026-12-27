@@ -29,6 +29,6 @@ table repeats it. Change the ticket header first, then this table.
 
 ## Worth answering first
 
-1. [`header-nav`](./header-nav.md) Q1: Contact does nothing on the About page. A real bug visitors hit.
-2. [`not-found`](./not-found.md) Q1: the 404 page shows template developer text.
-3. [`seo-meta`](./seo-meta.md) Q1: `/about` points its canonical URL at the home page.
+1. [`home`](./home.md) Q1: whether every claim on the home page is current.
+2. [`about`](./about.md) Q1: whether the bios are current and approved.
+3. [`footer`](./footer.md) Q2: whether to link to taxlienfees.com from this site.

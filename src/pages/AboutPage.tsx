@@ -34,6 +34,7 @@ export default function AboutPage() {
   useDocumentMeta(
     "About | Waystar Services",
     "Waystar Services is led by Chris Brusznicki, a specialty finance principal with approximately $500 million of originations and 20+ years of investment experience. Based in Annapolis, Maryland.",
+    "/about",
   );
 
   return (

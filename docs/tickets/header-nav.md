@@ -6,8 +6,8 @@
 
 ## What this covers
 
-Sticky header on every page: logo (links to `/`), About link, Contact button, and a mobile menu with the same two items.
+Sticky header on every page: logo (links to `/`), About link, Contact button, and a mobile menu with the same two items. Contact scrolls to the home page's contact section; from any other page it goes to `/#contact`.
 
 ## Questions
 
-1. **Contact does nothing on the About page.** It scrolls to `#contact`, which exists only on the home page (verified by grep: `id="contact"` appears only in `HomePage.tsx`). Fix: on `/about`, navigate to `/#contact`. Alternative: make Contact a `mailto:` link. Which do you want?
+1. **Contact on `/about` now goes to the home page's contact section** (fixed 2026-12-27; it did nothing before). Alternative: open an email to Chris instead. Keep it?
